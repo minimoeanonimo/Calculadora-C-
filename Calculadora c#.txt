@@ -1,0 +1,62 @@
+// Calculadora
+using System;
+
+public class Calculadora
+{
+    // Método que soma dois números e devolve o resultado
+    public double Somar(double a, double b)
+    {
+        return a + b;
+    }
+
+    // Método que subtrai b de a e devolve o resultado
+    public double Subtrair(double a, double b)
+    {
+        return a - b;
+    }
+
+    // Método que multiplica dois números e devolve o produto
+    public double Multiplicar(double a, double b)
+    {
+        return a * b;
+    }
+
+    // Método que divide a por b e devolve o quociente
+    // OBS: neste código não há verificação para b == 0 (divisão por zero).
+    public double Dividir(double a,double b)
+    {
+        return a / b;
+    }
+
+    // Classe com o ponto de entrada do programa
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            // Cria um objeto da classe Calculadora para chamar os métodos
+            Calculadora calc = new Calculadora();
+            
+            // Pede ao utilizador o primeiro número
+            Console.Write("Indique o primeiro numero:");
+            // Lê o que o utilizador digita (Console.ReadLine devolve string)
+            // Convert.ToInt32 converte essa string para inteiro e depois é armazenada em double
+            // => ATENÇÃO: Convert.ToInt32 trunca/transforma em inteiro (perde casa decimal)
+            double num1 = Convert.ToInt32(Console.ReadLine());
+            
+            // Pede ao utilizador o segundo número
+            Console.Write("Indique o segundo numero:");
+            double num2 = Convert.ToInt32(Console.ReadLine());
+            
+            // Mostra os resultados no ecrã, chamando os métodos da calculadora
+            Console.WriteLine($"\nResultados:");
+            Console.WriteLine($"{num1} + {num2} = {calc.Somar(num1, num2)}");         
+            Console.WriteLine($"{num1} - {num2} = {calc.Subtrair(num1, num2)}");    
+            Console.WriteLine($"{num1} * {num2} = {calc.Multiplicar(num1, num2)}");  
+            Console.WriteLine($"{num1} / {num2} = {calc.Dividir(num1, num2)}");      
+            
+            // Se executado num terminal que fecha automaticamente, pode usar:
+            // Console.ReadKey();
+        }
+        
+    }
+}
